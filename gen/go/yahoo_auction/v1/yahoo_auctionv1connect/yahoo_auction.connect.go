@@ -42,6 +42,9 @@ const (
 	// YahooAuctionServiceSearchAuctionsProcedure is the fully-qualified name of the
 	// YahooAuctionService's SearchAuctions RPC.
 	YahooAuctionServiceSearchAuctionsProcedure = "/yahoo_auction.v1.YahooAuctionService/SearchAuctions"
+	// YahooAuctionServiceSearchComparablesProcedure is the fully-qualified name of the
+	// YahooAuctionService's SearchComparables RPC.
+	YahooAuctionServiceSearchComparablesProcedure = "/yahoo_auction.v1.YahooAuctionService/SearchComparables"
 )
 
 // YahooAuctionServiceClient is a client for the yahoo_auction.v1.YahooAuctionService service.
@@ -52,6 +55,8 @@ type YahooAuctionServiceClient interface {
 	GetCategoryItems(context.Context, *connect.Request[v1.GetCategoryItemsRequest]) (*connect.Response[v1.GetCategoryItemsResponse], error)
 	// SearchAuctions はヤフオクのキーワード検索で商品一覧を取得します（新着順）。
 	SearchAuctions(context.Context, *connect.Request[v1.SearchAuctionsRequest]) (*connect.Response[v1.SearchAuctionsResponse], error)
+	// SearchComparables は Sold search から MarketEstimate 用の Comparable を検索します。
+	SearchComparables(context.Context, *connect.Request[v1.SearchComparablesRequest]) (*connect.Response[v1.SearchComparablesResponse], error)
 }
 
 // NewYahooAuctionServiceClient constructs a client for the yahoo_auction.v1.YahooAuctionService
@@ -83,14 +88,21 @@ func NewYahooAuctionServiceClient(httpClient connect.HTTPClient, baseURL string,
 			connect.WithSchema(yahooAuctionServiceMethods.ByName("SearchAuctions")),
 			connect.WithClientOptions(opts...),
 		),
+		searchComparables: connect.NewClient[v1.SearchComparablesRequest, v1.SearchComparablesResponse](
+			httpClient,
+			baseURL+YahooAuctionServiceSearchComparablesProcedure,
+			connect.WithSchema(yahooAuctionServiceMethods.ByName("SearchComparables")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
 // yahooAuctionServiceClient implements YahooAuctionServiceClient.
 type yahooAuctionServiceClient struct {
-	getAuction       *connect.Client[v1.GetAuctionRequest, v1.GetAuctionResponse]
-	getCategoryItems *connect.Client[v1.GetCategoryItemsRequest, v1.GetCategoryItemsResponse]
-	searchAuctions   *connect.Client[v1.SearchAuctionsRequest, v1.SearchAuctionsResponse]
+	getAuction        *connect.Client[v1.GetAuctionRequest, v1.GetAuctionResponse]
+	getCategoryItems  *connect.Client[v1.GetCategoryItemsRequest, v1.GetCategoryItemsResponse]
+	searchAuctions    *connect.Client[v1.SearchAuctionsRequest, v1.SearchAuctionsResponse]
+	searchComparables *connect.Client[v1.SearchComparablesRequest, v1.SearchComparablesResponse]
 }
 
 // GetAuction calls yahoo_auction.v1.YahooAuctionService.GetAuction.
@@ -108,6 +120,11 @@ func (c *yahooAuctionServiceClient) SearchAuctions(ctx context.Context, req *con
 	return c.searchAuctions.CallUnary(ctx, req)
 }
 
+// SearchComparables calls yahoo_auction.v1.YahooAuctionService.SearchComparables.
+func (c *yahooAuctionServiceClient) SearchComparables(ctx context.Context, req *connect.Request[v1.SearchComparablesRequest]) (*connect.Response[v1.SearchComparablesResponse], error) {
+	return c.searchComparables.CallUnary(ctx, req)
+}
+
 // YahooAuctionServiceHandler is an implementation of the yahoo_auction.v1.YahooAuctionService
 // service.
 type YahooAuctionServiceHandler interface {
@@ -117,6 +134,8 @@ type YahooAuctionServiceHandler interface {
 	GetCategoryItems(context.Context, *connect.Request[v1.GetCategoryItemsRequest]) (*connect.Response[v1.GetCategoryItemsResponse], error)
 	// SearchAuctions はヤフオクのキーワード検索で商品一覧を取得します（新着順）。
 	SearchAuctions(context.Context, *connect.Request[v1.SearchAuctionsRequest]) (*connect.Response[v1.SearchAuctionsResponse], error)
+	// SearchComparables は Sold search から MarketEstimate 用の Comparable を検索します。
+	SearchComparables(context.Context, *connect.Request[v1.SearchComparablesRequest]) (*connect.Response[v1.SearchComparablesResponse], error)
 }
 
 // NewYahooAuctionServiceHandler builds an HTTP handler from the service implementation. It returns
@@ -144,6 +163,12 @@ func NewYahooAuctionServiceHandler(svc YahooAuctionServiceHandler, opts ...conne
 		connect.WithSchema(yahooAuctionServiceMethods.ByName("SearchAuctions")),
 		connect.WithHandlerOptions(opts...),
 	)
+	yahooAuctionServiceSearchComparablesHandler := connect.NewUnaryHandler(
+		YahooAuctionServiceSearchComparablesProcedure,
+		svc.SearchComparables,
+		connect.WithSchema(yahooAuctionServiceMethods.ByName("SearchComparables")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/yahoo_auction.v1.YahooAuctionService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case YahooAuctionServiceGetAuctionProcedure:
@@ -152,6 +177,8 @@ func NewYahooAuctionServiceHandler(svc YahooAuctionServiceHandler, opts ...conne
 			yahooAuctionServiceGetCategoryItemsHandler.ServeHTTP(w, r)
 		case YahooAuctionServiceSearchAuctionsProcedure:
 			yahooAuctionServiceSearchAuctionsHandler.ServeHTTP(w, r)
+		case YahooAuctionServiceSearchComparablesProcedure:
+			yahooAuctionServiceSearchComparablesHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -171,4 +198,8 @@ func (UnimplementedYahooAuctionServiceHandler) GetCategoryItems(context.Context,
 
 func (UnimplementedYahooAuctionServiceHandler) SearchAuctions(context.Context, *connect.Request[v1.SearchAuctionsRequest]) (*connect.Response[v1.SearchAuctionsResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("yahoo_auction.v1.YahooAuctionService.SearchAuctions is not implemented"))
+}
+
+func (UnimplementedYahooAuctionServiceHandler) SearchComparables(context.Context, *connect.Request[v1.SearchComparablesRequest]) (*connect.Response[v1.SearchComparablesResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("yahoo_auction.v1.YahooAuctionService.SearchComparables is not implemented"))
 }

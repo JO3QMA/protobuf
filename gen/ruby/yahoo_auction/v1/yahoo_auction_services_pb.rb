@@ -22,6 +22,8 @@ module YahooAuction
         rpc :GetCategoryItems, ::YahooAuction::V1::GetCategoryItemsRequest, ::YahooAuction::V1::GetCategoryItemsResponse
         # SearchAuctions はヤフオクのキーワード検索で商品一覧を取得します（新着順）。
         rpc :SearchAuctions, ::YahooAuction::V1::SearchAuctionsRequest, ::YahooAuction::V1::SearchAuctionsResponse
+        # SearchComparables は Sold search から MarketEstimate 用の Comparable を検索します。
+        rpc :SearchComparables, ::YahooAuction::V1::SearchComparablesRequest, ::YahooAuction::V1::SearchComparablesResponse
       end
 
       Stub = Service.rpc_stub_class

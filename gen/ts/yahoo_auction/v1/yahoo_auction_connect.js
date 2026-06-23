@@ -3,7 +3,7 @@
 /* eslint-disable */
 // @ts-nocheck
 
-import { GetAuctionRequest, GetAuctionResponse, GetCategoryItemsRequest, GetCategoryItemsResponse, SearchAuctionsRequest, SearchAuctionsResponse } from "./yahoo_auction_pb.js";
+import { GetAuctionRequest, GetAuctionResponse, GetCategoryItemsRequest, GetCategoryItemsResponse, SearchAuctionsRequest, SearchAuctionsResponse, SearchComparablesRequest, SearchComparablesResponse } from "./yahoo_auction_pb.js";
 import { MethodKind } from "@bufbuild/protobuf";
 
 /**
@@ -45,6 +45,17 @@ export const YahooAuctionService = {
       name: "SearchAuctions",
       I: SearchAuctionsRequest,
       O: SearchAuctionsResponse,
+      kind: MethodKind.Unary,
+    },
+    /**
+     * SearchComparables は Sold search から MarketEstimate 用の Comparable を検索します。
+     *
+     * @generated from rpc yahoo_auction.v1.YahooAuctionService.SearchComparables
+     */
+    searchComparables: {
+      name: "SearchComparables",
+      I: SearchComparablesRequest,
+      O: SearchComparablesResponse,
       kind: MethodKind.Unary,
     },
   }

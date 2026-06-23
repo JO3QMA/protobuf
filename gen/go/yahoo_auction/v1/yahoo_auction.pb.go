@@ -554,6 +554,207 @@ func (x *SearchAuctionsResponse) GetTotalCount() int64 {
 	return 0
 }
 
+// SearchComparablesRequest は Sold search から Comparable を検索するリクエストです。
+type SearchComparablesRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// category_id はヤフオクのカテゴリ ID です。
+	CategoryId string `protobuf:"bytes,1,opt,name=category_id,json=categoryId,proto3" json:"category_id,omitempty"`
+	// identity_field_key は呼び出し元 Product の IdentityField キーです（トレース用。検索には未使用）。
+	IdentityFieldKey string `protobuf:"bytes,2,opt,name=identity_field_key,json=identityFieldKey,proto3" json:"identity_field_key,omitempty"`
+	// identity_field_value は Comparable search keyword です（例: "GTX 1080"）。
+	IdentityFieldValue string `protobuf:"bytes,3,opt,name=identity_field_value,json=identityFieldValue,proto3" json:"identity_field_value,omitempty"`
+	// lookback_days は遡及日数です。未指定時は 90 日。
+	LookbackDays  *int32 `protobuf:"varint,4,opt,name=lookback_days,json=lookbackDays,proto3,oneof" json:"lookback_days,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SearchComparablesRequest) Reset() {
+	*x = SearchComparablesRequest{}
+	mi := &file_yahoo_auction_v1_yahoo_auction_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SearchComparablesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SearchComparablesRequest) ProtoMessage() {}
+
+func (x *SearchComparablesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_yahoo_auction_v1_yahoo_auction_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SearchComparablesRequest.ProtoReflect.Descriptor instead.
+func (*SearchComparablesRequest) Descriptor() ([]byte, []int) {
+	return file_yahoo_auction_v1_yahoo_auction_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *SearchComparablesRequest) GetCategoryId() string {
+	if x != nil {
+		return x.CategoryId
+	}
+	return ""
+}
+
+func (x *SearchComparablesRequest) GetIdentityFieldKey() string {
+	if x != nil {
+		return x.IdentityFieldKey
+	}
+	return ""
+}
+
+func (x *SearchComparablesRequest) GetIdentityFieldValue() string {
+	if x != nil {
+		return x.IdentityFieldValue
+	}
+	return ""
+}
+
+func (x *SearchComparablesRequest) GetLookbackDays() int32 {
+	if x != nil && x.LookbackDays != nil {
+		return *x.LookbackDays
+	}
+	return 0
+}
+
+// SearchComparablesResponse は Comparable 検索結果です。
+type SearchComparablesResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// comparables は Lookback period 内に一致した Comparable の一覧です。
+	Comparables []*Comparable `protobuf:"bytes,1,rep,name=comparables,proto3" json:"comparables,omitempty"`
+	// count は comparables の件数です（Bot のフォールバック閾値判定用）。
+	Count         int64 `protobuf:"varint,2,opt,name=count,proto3" json:"count,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SearchComparablesResponse) Reset() {
+	*x = SearchComparablesResponse{}
+	mi := &file_yahoo_auction_v1_yahoo_auction_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SearchComparablesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SearchComparablesResponse) ProtoMessage() {}
+
+func (x *SearchComparablesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_yahoo_auction_v1_yahoo_auction_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SearchComparablesResponse.ProtoReflect.Descriptor instead.
+func (*SearchComparablesResponse) Descriptor() ([]byte, []int) {
+	return file_yahoo_auction_v1_yahoo_auction_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *SearchComparablesResponse) GetComparables() []*Comparable {
+	if x != nil {
+		return x.Comparables
+	}
+	return nil
+}
+
+func (x *SearchComparablesResponse) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+// Comparable は落札済み Auction の要約です。
+type Comparable struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// auction_id はヤフオクのオークション ID です。
+	AuctionId string `protobuf:"bytes,1,opt,name=auction_id,json=auctionId,proto3" json:"auction_id,omitempty"`
+	// title は商品タイトルです。
+	Title string `protobuf:"bytes,2,opt,name=title,proto3" json:"title,omitempty"`
+	// winning_price は落札価格（送料別、単位：円）です。
+	WinningPrice int64 `protobuf:"varint,3,opt,name=winning_price,json=winningPrice,proto3" json:"winning_price,omitempty"`
+	// ended_at はオークション終了日時です。
+	EndedAt       *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=ended_at,json=endedAt,proto3" json:"ended_at,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Comparable) Reset() {
+	*x = Comparable{}
+	mi := &file_yahoo_auction_v1_yahoo_auction_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Comparable) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Comparable) ProtoMessage() {}
+
+func (x *Comparable) ProtoReflect() protoreflect.Message {
+	mi := &file_yahoo_auction_v1_yahoo_auction_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Comparable.ProtoReflect.Descriptor instead.
+func (*Comparable) Descriptor() ([]byte, []int) {
+	return file_yahoo_auction_v1_yahoo_auction_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *Comparable) GetAuctionId() string {
+	if x != nil {
+		return x.AuctionId
+	}
+	return ""
+}
+
+func (x *Comparable) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *Comparable) GetWinningPrice() int64 {
+	if x != nil {
+		return x.WinningPrice
+	}
+	return 0
+}
+
+func (x *Comparable) GetEndedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.EndedAt
+	}
+	return nil
+}
+
 type GetCategoryItemsResponse_Item struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// auction_id はヤフオクのオークションIDです。
@@ -575,7 +776,7 @@ type GetCategoryItemsResponse_Item struct {
 
 func (x *GetCategoryItemsResponse_Item) Reset() {
 	*x = GetCategoryItemsResponse_Item{}
-	mi := &file_yahoo_auction_v1_yahoo_auction_proto_msgTypes[7]
+	mi := &file_yahoo_auction_v1_yahoo_auction_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -587,7 +788,7 @@ func (x *GetCategoryItemsResponse_Item) String() string {
 func (*GetCategoryItemsResponse_Item) ProtoMessage() {}
 
 func (x *GetCategoryItemsResponse_Item) ProtoReflect() protoreflect.Message {
-	mi := &file_yahoo_auction_v1_yahoo_auction_proto_msgTypes[7]
+	mi := &file_yahoo_auction_v1_yahoo_auction_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -665,7 +866,7 @@ type SearchAuctionsResponse_Item struct {
 
 func (x *SearchAuctionsResponse_Item) Reset() {
 	*x = SearchAuctionsResponse_Item{}
-	mi := &file_yahoo_auction_v1_yahoo_auction_proto_msgTypes[8]
+	mi := &file_yahoo_auction_v1_yahoo_auction_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -677,7 +878,7 @@ func (x *SearchAuctionsResponse_Item) String() string {
 func (*SearchAuctionsResponse_Item) ProtoMessage() {}
 
 func (x *SearchAuctionsResponse_Item) ProtoReflect() protoreflect.Message {
-	mi := &file_yahoo_auction_v1_yahoo_auction_proto_msgTypes[8]
+	mi := &file_yahoo_auction_v1_yahoo_auction_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -796,17 +997,35 @@ const file_yahoo_auction_v1_yahoo_auction_proto_rawDesc = "" +
 	"\rcurrent_price\x18\x03 \x01(\x03R\fcurrentPrice\x12'\n" +
 	"\x0fimmediate_price\x18\x04 \x01(\x03R\x0eimmediatePrice\x12\x14\n" +
 	"\x05image\x18\x05 \x01(\tR\x05image\x12\x1b\n" +
-	"\tbid_count\x18\x06 \x01(\x03R\bbidCount*\x84\x01\n" +
+	"\tbid_count\x18\x06 \x01(\x03R\bbidCount\"\xd7\x01\n" +
+	"\x18SearchComparablesRequest\x12\x1f\n" +
+	"\vcategory_id\x18\x01 \x01(\tR\n" +
+	"categoryId\x12,\n" +
+	"\x12identity_field_key\x18\x02 \x01(\tR\x10identityFieldKey\x120\n" +
+	"\x14identity_field_value\x18\x03 \x01(\tR\x12identityFieldValue\x12(\n" +
+	"\rlookback_days\x18\x04 \x01(\x05H\x00R\flookbackDays\x88\x01\x01B\x10\n" +
+	"\x0e_lookback_days\"q\n" +
+	"\x19SearchComparablesResponse\x12>\n" +
+	"\vcomparables\x18\x01 \x03(\v2\x1c.yahoo_auction.v1.ComparableR\vcomparables\x12\x14\n" +
+	"\x05count\x18\x02 \x01(\x03R\x05count\"\x9d\x01\n" +
+	"\n" +
+	"Comparable\x12\x1d\n" +
+	"\n" +
+	"auction_id\x18\x01 \x01(\tR\tauctionId\x12\x14\n" +
+	"\x05title\x18\x02 \x01(\tR\x05title\x12#\n" +
+	"\rwinning_price\x18\x03 \x01(\x03R\fwinningPrice\x125\n" +
+	"\bended_at\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\aendedAt*\x84\x01\n" +
 	"\rAuctionStatus\x12\x1e\n" +
 	"\x1aAUCTION_STATUS_UNSPECIFIED\x10\x00\x12\x19\n" +
 	"\x15AUCTION_STATUS_ACTIVE\x10\x01\x12\x1b\n" +
 	"\x17AUCTION_STATUS_FINISHED\x10\x02\x12\x1b\n" +
-	"\x17AUCTION_STATUS_CANCELED\x10\x032\xbe\x02\n" +
+	"\x17AUCTION_STATUS_CANCELED\x10\x032\xac\x03\n" +
 	"\x13YahooAuctionService\x12W\n" +
 	"\n" +
 	"GetAuction\x12#.yahoo_auction.v1.GetAuctionRequest\x1a$.yahoo_auction.v1.GetAuctionResponse\x12i\n" +
 	"\x10GetCategoryItems\x12).yahoo_auction.v1.GetCategoryItemsRequest\x1a*.yahoo_auction.v1.GetCategoryItemsResponse\x12c\n" +
-	"\x0eSearchAuctions\x12'.yahoo_auction.v1.SearchAuctionsRequest\x1a(.yahoo_auction.v1.SearchAuctionsResponseBDZBgithub.com/jo3qma/protobuf/gen/go/yahoo_auction/v1;yahoo_auctionv1b\x06proto3"
+	"\x0eSearchAuctions\x12'.yahoo_auction.v1.SearchAuctionsRequest\x1a(.yahoo_auction.v1.SearchAuctionsResponse\x12l\n" +
+	"\x11SearchComparables\x12*.yahoo_auction.v1.SearchComparablesRequest\x1a+.yahoo_auction.v1.SearchComparablesResponseBDZBgithub.com/jo3qma/protobuf/gen/go/yahoo_auction/v1;yahoo_auctionv1b\x06proto3"
 
 var (
 	file_yahoo_auction_v1_yahoo_auction_proto_rawDescOnce sync.Once
@@ -821,7 +1040,7 @@ func file_yahoo_auction_v1_yahoo_auction_proto_rawDescGZIP() []byte {
 }
 
 var file_yahoo_auction_v1_yahoo_auction_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_yahoo_auction_v1_yahoo_auction_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
+var file_yahoo_auction_v1_yahoo_auction_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
 var file_yahoo_auction_v1_yahoo_auction_proto_goTypes = []any{
 	(AuctionStatus)(0),                    // 0: yahoo_auction.v1.AuctionStatus
 	(*GetAuctionRequest)(nil),             // 1: yahoo_auction.v1.GetAuctionRequest
@@ -831,28 +1050,35 @@ var file_yahoo_auction_v1_yahoo_auction_proto_goTypes = []any{
 	(*GetCategoryItemsResponse)(nil),      // 5: yahoo_auction.v1.GetCategoryItemsResponse
 	(*SearchAuctionsRequest)(nil),         // 6: yahoo_auction.v1.SearchAuctionsRequest
 	(*SearchAuctionsResponse)(nil),        // 7: yahoo_auction.v1.SearchAuctionsResponse
-	(*GetCategoryItemsResponse_Item)(nil), // 8: yahoo_auction.v1.GetCategoryItemsResponse.Item
-	(*SearchAuctionsResponse_Item)(nil),   // 9: yahoo_auction.v1.SearchAuctionsResponse.Item
-	(*timestamppb.Timestamp)(nil),         // 10: google.protobuf.Timestamp
+	(*SearchComparablesRequest)(nil),      // 8: yahoo_auction.v1.SearchComparablesRequest
+	(*SearchComparablesResponse)(nil),     // 9: yahoo_auction.v1.SearchComparablesResponse
+	(*Comparable)(nil),                    // 10: yahoo_auction.v1.Comparable
+	(*GetCategoryItemsResponse_Item)(nil), // 11: yahoo_auction.v1.GetCategoryItemsResponse.Item
+	(*SearchAuctionsResponse_Item)(nil),   // 12: yahoo_auction.v1.SearchAuctionsResponse.Item
+	(*timestamppb.Timestamp)(nil),         // 13: google.protobuf.Timestamp
 }
 var file_yahoo_auction_v1_yahoo_auction_proto_depIdxs = []int32{
 	0,  // 0: yahoo_auction.v1.GetAuctionResponse.status:type_name -> yahoo_auction.v1.AuctionStatus
 	3,  // 1: yahoo_auction.v1.GetAuctionResponse.auction_information:type_name -> yahoo_auction.v1.AuctionInformation
-	10, // 2: yahoo_auction.v1.AuctionInformation.start_time:type_name -> google.protobuf.Timestamp
-	10, // 3: yahoo_auction.v1.AuctionInformation.end_time:type_name -> google.protobuf.Timestamp
-	8,  // 4: yahoo_auction.v1.GetCategoryItemsResponse.items:type_name -> yahoo_auction.v1.GetCategoryItemsResponse.Item
-	9,  // 5: yahoo_auction.v1.SearchAuctionsResponse.items:type_name -> yahoo_auction.v1.SearchAuctionsResponse.Item
-	1,  // 6: yahoo_auction.v1.YahooAuctionService.GetAuction:input_type -> yahoo_auction.v1.GetAuctionRequest
-	4,  // 7: yahoo_auction.v1.YahooAuctionService.GetCategoryItems:input_type -> yahoo_auction.v1.GetCategoryItemsRequest
-	6,  // 8: yahoo_auction.v1.YahooAuctionService.SearchAuctions:input_type -> yahoo_auction.v1.SearchAuctionsRequest
-	2,  // 9: yahoo_auction.v1.YahooAuctionService.GetAuction:output_type -> yahoo_auction.v1.GetAuctionResponse
-	5,  // 10: yahoo_auction.v1.YahooAuctionService.GetCategoryItems:output_type -> yahoo_auction.v1.GetCategoryItemsResponse
-	7,  // 11: yahoo_auction.v1.YahooAuctionService.SearchAuctions:output_type -> yahoo_auction.v1.SearchAuctionsResponse
-	9,  // [9:12] is the sub-list for method output_type
-	6,  // [6:9] is the sub-list for method input_type
-	6,  // [6:6] is the sub-list for extension type_name
-	6,  // [6:6] is the sub-list for extension extendee
-	0,  // [0:6] is the sub-list for field type_name
+	13, // 2: yahoo_auction.v1.AuctionInformation.start_time:type_name -> google.protobuf.Timestamp
+	13, // 3: yahoo_auction.v1.AuctionInformation.end_time:type_name -> google.protobuf.Timestamp
+	11, // 4: yahoo_auction.v1.GetCategoryItemsResponse.items:type_name -> yahoo_auction.v1.GetCategoryItemsResponse.Item
+	12, // 5: yahoo_auction.v1.SearchAuctionsResponse.items:type_name -> yahoo_auction.v1.SearchAuctionsResponse.Item
+	10, // 6: yahoo_auction.v1.SearchComparablesResponse.comparables:type_name -> yahoo_auction.v1.Comparable
+	13, // 7: yahoo_auction.v1.Comparable.ended_at:type_name -> google.protobuf.Timestamp
+	1,  // 8: yahoo_auction.v1.YahooAuctionService.GetAuction:input_type -> yahoo_auction.v1.GetAuctionRequest
+	4,  // 9: yahoo_auction.v1.YahooAuctionService.GetCategoryItems:input_type -> yahoo_auction.v1.GetCategoryItemsRequest
+	6,  // 10: yahoo_auction.v1.YahooAuctionService.SearchAuctions:input_type -> yahoo_auction.v1.SearchAuctionsRequest
+	8,  // 11: yahoo_auction.v1.YahooAuctionService.SearchComparables:input_type -> yahoo_auction.v1.SearchComparablesRequest
+	2,  // 12: yahoo_auction.v1.YahooAuctionService.GetAuction:output_type -> yahoo_auction.v1.GetAuctionResponse
+	5,  // 13: yahoo_auction.v1.YahooAuctionService.GetCategoryItems:output_type -> yahoo_auction.v1.GetCategoryItemsResponse
+	7,  // 14: yahoo_auction.v1.YahooAuctionService.SearchAuctions:output_type -> yahoo_auction.v1.SearchAuctionsResponse
+	9,  // 15: yahoo_auction.v1.YahooAuctionService.SearchComparables:output_type -> yahoo_auction.v1.SearchComparablesResponse
+	12, // [12:16] is the sub-list for method output_type
+	8,  // [8:12] is the sub-list for method input_type
+	8,  // [8:8] is the sub-list for extension type_name
+	8,  // [8:8] is the sub-list for extension extendee
+	0,  // [0:8] is the sub-list for field type_name
 }
 
 func init() { file_yahoo_auction_v1_yahoo_auction_proto_init() }
@@ -860,13 +1086,14 @@ func file_yahoo_auction_v1_yahoo_auction_proto_init() {
 	if File_yahoo_auction_v1_yahoo_auction_proto != nil {
 		return
 	}
+	file_yahoo_auction_v1_yahoo_auction_proto_msgTypes[7].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_yahoo_auction_v1_yahoo_auction_proto_rawDesc), len(file_yahoo_auction_v1_yahoo_auction_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   9,
+			NumMessages:   12,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

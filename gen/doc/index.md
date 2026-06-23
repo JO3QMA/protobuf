@@ -26,6 +26,7 @@
   
 - [yahoo_auction/v1/yahoo_auction.proto](#yahoo_auction_v1_yahoo_auction-proto)
     - [AuctionInformation](#yahoo_auction-v1-AuctionInformation)
+    - [Comparable](#yahoo_auction-v1-Comparable)
     - [GetAuctionRequest](#yahoo_auction-v1-GetAuctionRequest)
     - [GetAuctionResponse](#yahoo_auction-v1-GetAuctionResponse)
     - [GetCategoryItemsRequest](#yahoo_auction-v1-GetCategoryItemsRequest)
@@ -34,6 +35,8 @@
     - [SearchAuctionsRequest](#yahoo_auction-v1-SearchAuctionsRequest)
     - [SearchAuctionsResponse](#yahoo_auction-v1-SearchAuctionsResponse)
     - [SearchAuctionsResponse.Item](#yahoo_auction-v1-SearchAuctionsResponse-Item)
+    - [SearchComparablesRequest](#yahoo_auction-v1-SearchComparablesRequest)
+    - [SearchComparablesResponse](#yahoo_auction-v1-SearchComparablesResponse)
   
     - [AuctionStatus](#yahoo_auction-v1-AuctionStatus)
   
@@ -361,6 +364,24 @@ EheyaService provides search functionality for eheya.net
 
 
 
+<a name="yahoo_auction-v1-Comparable"></a>
+
+### Comparable
+Comparable は落札済み Auction の要約です。
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| auction_id | [string](#string) |  | auction_id はヤフオクのオークション ID です。 |
+| title | [string](#string) |  | title は商品タイトルです。 |
+| winning_price | [int64](#int64) |  | winning_price は落札価格（送料別、単位：円）です。 |
+| ended_at | [google.protobuf.Timestamp](#google-protobuf-Timestamp) |  | ended_at はオークション終了日時です。 |
+
+
+
+
+
+
 <a name="yahoo_auction-v1-GetAuctionRequest"></a>
 
 ### GetAuctionRequest
@@ -500,6 +521,40 @@ SearchAuctionsResponse はヤフオクの検索結果を返すレスポンスで
 
 
 
+
+<a name="yahoo_auction-v1-SearchComparablesRequest"></a>
+
+### SearchComparablesRequest
+SearchComparablesRequest は Sold search から Comparable を検索するリクエストです。
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| category_id | [string](#string) |  | category_id はヤフオクのカテゴリ ID です。 |
+| identity_field_key | [string](#string) |  | identity_field_key は呼び出し元 Product の IdentityField キーです（トレース用。検索には未使用）。 |
+| identity_field_value | [string](#string) |  | identity_field_value は Comparable search keyword です（例: &#34;GTX 1080&#34;）。 |
+| lookback_days | [int32](#int32) | optional | lookback_days は遡及日数です。未指定時は 90 日。 |
+
+
+
+
+
+
+<a name="yahoo_auction-v1-SearchComparablesResponse"></a>
+
+### SearchComparablesResponse
+SearchComparablesResponse は Comparable 検索結果です。
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| comparables | [Comparable](#yahoo_auction-v1-Comparable) | repeated | comparables は Lookback period 内に一致した Comparable の一覧です。 |
+| count | [int64](#int64) |  | count は comparables の件数です（Bot のフォールバック閾値判定用）。 |
+
+
+
+
+
  
 
 
@@ -531,6 +586,7 @@ AuctionService はヤフオクのオークション情報を取得するサー�
 | GetAuction | [GetAuctionRequest](#yahoo_auction-v1-GetAuctionRequest) | [GetAuctionResponse](#yahoo_auction-v1-GetAuctionResponse) | GetAuction はヤフオクのオークションIDから商品情報を取得します。 |
 | GetCategoryItems | [GetCategoryItemsRequest](#yahoo_auction-v1-GetCategoryItemsRequest) | [GetCategoryItemsResponse](#yahoo_auction-v1-GetCategoryItemsResponse) | GetCategoryItems はヤフオクのカテゴリIDから商品情報を取得します。 |
 | SearchAuctions | [SearchAuctionsRequest](#yahoo_auction-v1-SearchAuctionsRequest) | [SearchAuctionsResponse](#yahoo_auction-v1-SearchAuctionsResponse) | SearchAuctions はヤフオクのキーワード検索で商品一覧を取得します（新着順）。 |
+| SearchComparables | [SearchComparablesRequest](#yahoo_auction-v1-SearchComparablesRequest) | [SearchComparablesResponse](#yahoo_auction-v1-SearchComparablesResponse) | SearchComparables は Sold search から MarketEstimate 用の Comparable を検索します。 |
 
  
 
